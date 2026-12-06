@@ -2,7 +2,7 @@
 
 ML Engineering Curriculum · Level 40 · [learning](https://github.com/ml-engineering-curriculum/staff-ml-engineer-learning) · [solutions](https://github.com/ml-engineering-curriculum/staff-ml-engineer-solutions)
 
-_Generated 2026-11-29 by `aicg org completeness`._
+_Generated 2026-12-06 by `aicg org completeness`._
 
 **Overall: 50%**
 
@@ -23,8 +23,8 @@ _Generated 2026-11-29 by `aicg org completeness`._
 | `mod-406-cross-team-eval-and-experimentation` | ✅ Complete | 22,595 | 6 | 4 | — | 0/4 |
 | `mod-407-capacity-cost-and-tco` | ✅ Complete | 26,721 | 6 | 4 | — | 0/4 |
 | `mod-408-portfolio-reliability-and-incident-command` | ✅ Complete | 23,909 | 6 | 4 | — | 0/4 |
-| `mod-409-responsible-ai-at-portfolio-scope` | ✅ Complete | 24,593 | 6 | 4 | — | 0/4 |
-| `mod-410-staff-plus-technical-leadership` | ✅ Complete | 37,373 | 7 | 5 | — | 0/5 |
+| `mod-409-responsible-ai-at-portfolio-scope` | ✅ Complete | 24,751 | 6 | 4 | — | 0/4 |
+| `mod-410-staff-plus-technical-leadership` | ✅ Complete | 37,169 | 7 | 5 | — | 0/5 |
 
 ## How this is calculated
 
