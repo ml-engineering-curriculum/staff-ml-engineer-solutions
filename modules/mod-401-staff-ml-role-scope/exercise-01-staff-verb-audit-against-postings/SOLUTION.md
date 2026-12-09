@@ -70,25 +70,40 @@ posting is unusually written, or the taxonomy needs to grow).
 
 ### 2.3 Worked example (illustrative — synthesised posting excerpts, not real)
 
-Three excerpts, verbs bolded:
+Three excerpts, each presented as the posting's own bulleted
+Responsibilities list (that is the unit §2.2 step 3 operates on — one
+leading verb per bullet, subordinate verbs ignored). Leading verbs are
+bolded.
 
-- *"**Define** the technical direction for our recommendations ML stack, **align**
-  stakeholders across product and platform, and **unblock** execution for two
-  feature teams."*
-- *"**Partner** with EMs to **set** multi-quarter roadmaps, **mentor** senior
-  engineers, and occasionally **ship** critical path components yourself."*
-- *"**Drive** ML quality standards, **review** designs across the org, and
-  **represent** the team in architecture review."*
+**Posting A** — recommendations platform Staff role:
 
-Bucketed:
+- *"**Define** the technical direction for our recommendations ML stack."*
+- *"**Align** stakeholders across product and platform."*
+- *"**Unblock** execution for two feature teams."*
+
+**Posting B** — Staff role paired with an EM across multiple teams:
+
+- *"**Partner** with EMs on multi-quarter roadmaps."*
+- *"**Set** scope for the team's biggest technical bets."*
+- *"**Mentor** senior engineers toward Staff."*
+- *"**Ship** critical-path components yourself when nobody else can."*
+
+**Posting C** — org-wide Staff role focused on ML quality:
+
+- *"**Choose** where to spend the team's ML quality budget."*
+- *"**Audit** designs across the org."*
+- *"**Review** architecture proposals in the forum."*
+- *"**Represent** the team in cross-org architecture review."*
+
+Bucketed (11 bullets → 11 leading verbs):
 
 | Bucket | Count | Verbs seen |
 |---|---:|---|
-| Direction | 3 | define, set, drive |
+| Direction | 3 | define, set, choose |
 | Alignment | 2 | align, partner |
 | Unblocking | 1 | unblock |
 | Delivery | 1 | ship |
-| Quality | 2 | review (also *"drive quality standards"*) |
+| Quality | 2 | audit, review |
 | Growth | 1 | mentor |
 | Advocacy | 1 | represent |
 | Other | 0 | — |

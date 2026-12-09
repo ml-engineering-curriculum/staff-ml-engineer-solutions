@@ -169,7 +169,10 @@ A finished contract should pass all of these checks:
 
 - [ ] Both people's names, the start date, and the review date are
       filled in.
-- [ ] Decision table has ≥ 8 rows, each with exactly one Decider.
+- [ ] Decision table has ≥ 8 rows. Every row resolves unambiguously:
+      either exactly one Decider (D), or — for the joint rows below —
+      a Recommends / Recommends pair with an explicit tie-break in the
+      Notes column (e.g., "escalate to <named role> if stuck").
 - [ ] At least one row is explicitly joint (a Recommends / Recommends
       pair with a tie-break).
 - [ ] An operating cadence is named with a specific day/time.
