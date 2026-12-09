@@ -59,15 +59,16 @@ claim in evidence, and names the risk of staying where they are.
 
 > **Primary archetype: Tech Lead.** I lead the ranking team's technical
 > direction, paired with EM Priya. Evidence from the last two quarters:
->   - Owned the technical design for the query-understanding refactor
->     (design doc `qu-v2-tdd`, reviewed by two peer staff and the Director).
->   - Unblocked three ICs on eval-pipeline flakiness; the fix propagated to
->     two sibling teams.
->   - Still shipping — ~20% of my commits land in the ranking service repo,
->     mostly on the retrieval-boundary code that only I and one other
->     person understand well.
->   - My 1:1 cadence with Priya is weekly; we co-author the quarterly
->     roadmap. That's the Tech Lead/EM pairing described in staffeng.com.
+>
+> - Owned the technical design for the query-understanding refactor
+>   (design doc `qu-v2-tdd`, reviewed by two peer staff and the Director).
+> - Unblocked three ICs on eval-pipeline flakiness; the fix propagated to
+>   two sibling teams.
+> - Still shipping — ~20% of my commits land in the ranking service repo,
+>   mostly on the retrieval-boundary code that only I and one other
+>   person understand well.
+> - My 1:1 cadence with Priya is weekly; we co-author the quarterly
+>   roadmap. That's the Tech Lead/EM pairing described in staffeng.com.
 >
 > **Secondary archetype: Solver (occasional).** Twice this year I was
 > pulled off ranking to debug long-running training jobs for the
