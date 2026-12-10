@@ -166,7 +166,7 @@ Target state, expressed as a diff against the exercise-01 blueprint:
 +     owner: team A, IC J
 +     refresh: weekly (unchanged)
 +     schema: semantic-versioned; breaking changes require 1 quarter notice
-+     SLOs: freshness < 30h p99, availability aligned to A1/A2 training SLO
++     SLOs: freshness ≤ 8d p99 (one weekly refresh cycle + 24h recovery slack), availability aligned to A1/A2 training SLO
 +     consumers: A1 training, A2 training; online cache population
 ```
 
@@ -200,9 +200,10 @@ production.
 | 2 | Cut A2 training to read v0. A1 unchanged. Run A2 v0-powered next refresh in shadow (metrics logged, not shipped). | team A IC J | week 4 |
 | 3 | If shadow metrics for A2 are within noise of baseline (NDCG@10 ∆ < 0.5 pp over 2 weekly runs), promote A2 to v0. If not, pause here and reopen F-01 as "share: failed → merge" per F-01 exit. | team A IC J | week 6 |
 | 4 | Repeat shadow cut for A1. | team A IC J | week 8 |
-| 5 | Both jobs read `catalog_feature_view v0`. Original two pipelines put on a deprecation calendar (retire in step 7). | team A IC J | week 9 |
+| 5 | Both jobs read `catalog_feature_view v0`. Original two pipelines put on a deprecation calendar (retire in step 8). | team A IC J | week 9 |
 | 6 | Cut `v0 → v1`, add the two columns A1 was computing inline but which are reusable. A2 continues on v0 until it needs them. | team A IC J | week 11 |
-| 7 | Delete original parallel pipeline code paths. Blueprint updated. | team A IC J | week 13 |
+| 7 | Cut online feature-cache population for A1 and A2 over to read from `catalog_feature_view`. Run cache writes from both the shared view and the legacy staging tables in parallel for one refresh cycle, then disable the legacy cache-write paths. | team A IC J | week 12 |
+| 8 | Delete original parallel pipeline code paths (training jobs + legacy cache writers). Blueprint updated. | team A IC J | week 13 |
 
 **7. Ownership, versioning, deprecation**
 
@@ -211,7 +212,7 @@ production.
 - **Versioning:** semantic. Breaking schema changes bump major
   (`v1 → v2`), get at least one quarter of notice, and run
   side-by-side for one refresh cycle.
-- **Deprecation of old pipelines:** job files deleted in step 7; the
+- **Deprecation of old pipelines:** job files deleted in step 8; the
   final deletion PR must reference this RFC's merge commit.
 - **Platform classification:** this feature view is **team-A owned**,
   not platform-team owned. It is not a general-purpose feature store.
@@ -223,9 +224,9 @@ production.
 | Risk | Likelihood | Mitigation |
 |---|---|---|
 | Shadow eval says parity; prod eval later disagrees. | moderate | Steps 3 and 4 are shadow-first, not direct cut. Ship-rollback is one revert commit. |
-| `catalog_feature_view v0` ingests a stale `catalog.items` snapshot and poisons both downstream models at once. | low but high-blast-radius | Keep both v0 and the legacy pipelines running through step 5. The blast radius only grows after step 7. |
+| `catalog_feature_view v0` ingests a stale `catalog.items` snapshot and poisons both downstream models at once. | low but high-blast-radius | Keep both v0 and the legacy pipelines running through step 5. The blast radius only grows after step 8. |
 | Team A IC `J` leaves mid-migration. | low | Secondary owner named at approval (section 7). |
-| Someone outside team A becomes a consumer before we are ready. | moderate | Table is marked `access: team A only` until step 7. Platform-adoption is a separate RFC. |
+| Someone outside team A becomes a consumer before we are ready. | moderate | Table is marked `access: team A only` until step 8. Platform-adoption is a separate RFC. |
 | Data-poisoning or supply-chain attack on `catalog.items` affects all downstream models simultaneously. | low | Not new to this RFC (both pipelines already read the same source), but the single-point-of-consumption makes the OWASP ML02 / MITRE ATLAS data-poisoning surface [2], [3] portfolio-visible. Flag for the next portfolio-level risk screen. |
 
 Rollback at each step:
@@ -234,8 +235,12 @@ Rollback at each step:
 - Steps 2–5 (cut consumers): revert the consumer PR; original job
   still exists and is still scheduled.
 - Step 6 (v0 → v1): roll back to v0 for the affected consumer.
-- Step 7 (retire old jobs): point of no return. Do not reach step 7
-  without a green step 5.
+- Step 7 (cache cutover): re-enable the legacy cache-write paths; the
+  legacy staging tables are still produced by the original pipelines
+  through step 8, so cached features can be repopulated from the old
+  source without data loss.
+- Step 8 (retire old jobs): point of no return. Do not reach step 8
+  without a green step 7.
 
 **9. Alternatives considered**
 
@@ -280,7 +285,7 @@ Each open question needs an answer before merge; the RFC merges with
   review rounds.
 - **Why "every intermediate state runnable"?** The migration plan is
   the part of the RFC most likely to fail halfway. If step 5 cannot
-  ship on its own, step 7 will eventually ship broken because the
+  ship on its own, step 8 will eventually ship broken because the
   migration ran out of quarter.
 - **Why shadow-first rather than direct cut?** A direct cut on a
   shared feature view puts both downstream models at risk
