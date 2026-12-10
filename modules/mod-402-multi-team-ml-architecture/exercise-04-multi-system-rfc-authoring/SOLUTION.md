@@ -226,7 +226,7 @@ production.
 | `catalog_feature_view v0` ingests a stale `catalog.items` snapshot and poisons both downstream models at once. | low but high-blast-radius | Keep both v0 and the legacy pipelines running through step 5. The blast radius only grows after step 7. |
 | Team A IC `J` leaves mid-migration. | low | Secondary owner named at approval (section 7). |
 | Someone outside team A becomes a consumer before we are ready. | moderate | Table is marked `access: team A only` until step 7. Platform-adoption is a separate RFC. |
-| Data-poisoning or supply-chain attack on `catalog.items` affects all downstream models simultaneously. | low | Not new to this RFC (both pipelines already read the same source), but the single-point-of-consumption makes the OWASP ML02 / MITRE ATLAS data-poisoning surface [2][3] portfolio-visible. Flag for the next portfolio-level risk screen. |
+| Data-poisoning or supply-chain attack on `catalog.items` affects all downstream models simultaneously. | low | Not new to this RFC (both pipelines already read the same source), but the single-point-of-consumption makes the OWASP ML02 / MITRE ATLAS data-poisoning surface [2], [3] portfolio-visible. Flag for the next portfolio-level risk screen. |
 
 Rollback at each step:
 
