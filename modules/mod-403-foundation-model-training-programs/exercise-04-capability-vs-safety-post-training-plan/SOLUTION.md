@@ -213,7 +213,7 @@ budget become launch-blockers.
   catalogues this directly as a training-relevant adversarial
   tactic (e.g. AML.T0051 "LLM Prompt Injection"), and OWASP ML Top
   10 covers the surrounding class of input-manipulation attacks
-  [4][5].
+  [4], [5].
 - **Why a named rollback path at every gate?** Because the sunk-cost
   argument against rollback always wins at gate 4 if it has not
   been pre-authorised at gate 1.
@@ -319,7 +319,7 @@ Score each dimension 0–3; a passing plan is ≥ 2 on every row.
 | **Trade-off budget** | not stated — capability wins by default | qualitative trade-offs | hard floors + soft trade-off rule with τ and δ | plus sensitivity table showing which Δ matters most |
 | **Red-teaming** | not planned | planned once | multi-round red-teaming feeding back into stages before launch | plus independent reviewer round |
 | **Gates & rollback** | no gates | gates without owners | gates with trigger, owner, and rollback | plus pre-authorised rollback for release gate G4 |
-| **Standards alignment** | none | mentions standards | explicit hooks into NIST AI RMF **MEASURE**/**MANAGE**, OWASP ML Top 10, MITRE ATLAS tactics applicable to surface [3][4][5] | plus GOVERN-level approval path for the trade-off budget itself |
+| **Standards alignment** | none | mentions standards | explicit hooks into NIST AI RMF **MEASURE**/**MANAGE**, OWASP ML Top 10, MITRE ATLAS tactics applicable to surface [3], [4], [5] | plus GOVERN-level approval path for the trade-off budget itself |
 | **Model card** | not referenced | mentioned | drafted against plan, on release checklist | plus update policy for future post-training rounds |
 
 Reviewer heuristics:
@@ -355,7 +355,7 @@ Reviewer heuristics:
   to ship; the rollback path has to be pre-authorised at plan time.
 - **Ignoring NIST / OWASP / ATLAS.** These are the standards your
   governance organisation already runs against; naming the hooks
-  avoids a last-minute rewrite for compliance review [3][4][5].
+  avoids a last-minute rewrite for compliance review [3], [4], [5].
 - **Reusing exercise-02's mixture uncritically.** Post-training
   mixtures (SFT, preference) have different quality / safety / cost
   trade-offs than pre-training mixtures; design them freshly.

@@ -54,7 +54,7 @@ one-pager. Section names can be adapted to in-house vocabulary; the
 5. **Safety / policy posture.** A short table: 3–5 named safety /
    policy metrics, floor, projected value, status. Prompt-injection
    and PII emission appear as named metrics (via MITRE ATLAS and
-   OWASP ML Top 10 threat classes [4][5]). This is the block that
+   OWASP ML Top 10 threat classes [4], [5]). This is the block that
    makes safety visible at exec altitude *as a floor*, not an
    afterthought.
 6. **Risks & kill criteria.** Three to five top risks, each with one
@@ -196,7 +196,7 @@ MITRE ATLAS [5].
   the safety block has to translate the threat model, not hide it.
   MITRE ATLAS and OWASP ML Top 10 are the standards most governance
   organisations recognise, so quoting them saves a round-trip with
-  security / policy review [4][5].
+  security / policy review [4], [5].
 - **Why include FLOPs *and* $?** Different reviewers care about
   different units. The engineering reviewer looks at FLOPs; the
   finance reviewer looks at $; the sponsor looks at both.
@@ -277,7 +277,7 @@ A finished one-pager should pass all of these checks:
 - [ ] Cost is given in both FLOPs and $.
 - [ ] Governance reviewers are named with sign-off dates.
 - [ ] Footer points at exercises 01–04 and at the governance
-      standards (NIST / OWASP / ATLAS) [3][4][5].
+      standards (NIST / OWASP / ATLAS) [3], [4], [5].
 - [ ] No block cites a metric the ex-01–04 artefacts do not
       support.
 
@@ -296,7 +296,7 @@ Score each dimension 0–3; a passing one-pager is ≥ 2 on every row.
 | **The ask** | implicit or missing | present but ambiguous | explicit, with response-by date | plus names the reviewers whose sign-off the ask requires |
 | **One-page discipline** | multi-page | overlong but one page | one page, readable at exec altitude | plus footer-only pointers to detail |
 | **Capability block** | vague or missing comparison | targets listed, no comparison reference | named metrics with comparison reference and target | plus projected value and status column |
-| **Safety block** | missing or qualitative | listed but no floors | numeric floors with projected values | plus explicit reference to OWASP / ATLAS threat classes [4][5] |
+| **Safety block** | missing or qualitative | listed but no floors | numeric floors with projected values | plus explicit reference to OWASP / ATLAS threat classes [4], [5] |
 | **Risks & kill criteria** | prose | risks listed, no triggers | numeric triggers with mitigations pointing at ex-01–04 | plus named owner per decision |
 | **Cost & timeline** | hand-wave | compute only | FLOPs + $ + wall-clock + gates | plus critical-path call-out |
 | **Governance** | absent | reviewer roles mentioned | named reviewers, named sign-off dates, named standards (NIST AI RMF **GOVERN**) [3] | plus pre-authorised re-review path for safety regressions |

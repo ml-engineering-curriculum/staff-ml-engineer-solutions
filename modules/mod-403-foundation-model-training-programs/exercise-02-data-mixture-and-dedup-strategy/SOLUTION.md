@@ -319,12 +319,12 @@ Score each dimension 0–3; a passing plan is ≥ 2 on every row.
 |---|---|---|---|---|
 | **Target consistency** | D not stated; does not match exercise-01 | D stated but inconsistent | D stated, matches exercise-01, with named safety margin | plus the safety margin is sized by expected pipeline retention variance |
 | **Source inventory** | sparse list, no classification | sources listed with partial classification | every source classified on license / PII / dup / quality / overlap; rejected sources recorded | plus pilot-based retention estimates per source |
-| **Dedup pipeline** | "we dedup" | steps listed, order ambiguous | ordered pipeline with named hyperparameters and expected retention | plus adversarial-input / poisoning defence step named (OWASP **ML02**, MITRE **AML.T0020**) [4][5] |
+| **Dedup pipeline** | "we dedup" | steps listed, order ambiguous | ordered pipeline with named hyperparameters and expected retention | plus adversarial-input / poisoning defence step named (OWASP **ML02**, MITRE **AML.T0020**) [4], [5] |
 | **Eval-set decontamination** | not mentioned | mentioned, no method | matcher + threshold named, applied before training | plus audit-sampling plan for false negatives |
 | **Mixture** | weights unprincipled or missing | weights present but do not sum / do not hit D | weights set, sum to 1, hit D, respect caps | plus a pre-registered fallback mixture for license revocation |
 | **Caps** | no caps | caps hinted | per-source caps named and justified | plus a sensitivity note on which cap matters most |
 | **Risks & kill criteria** | risks listed without triggers | some triggers | every risk has a named, measurable trigger | plus named owner per decision |
-| **Governance fit** | no mention of NIST / OWASP / ATLAS | mentions one | plan explicitly plugs into NIST **MAP**/**MEASURE** and names relevant OWASP/ATLAS classes [3][4][5] | plus flags where the run report will feed back into GOVERN |
+| **Governance fit** | no mention of NIST / OWASP / ATLAS | mentions one | plan explicitly plugs into NIST **MAP**/**MEASURE** and names relevant OWASP/ATLAS classes [3], [4], [5] | plus flags where the run report will feed back into GOVERN |
 
 Reviewer heuristics:
 
@@ -365,7 +365,7 @@ Reviewer heuristics:
 - **Writing the plan without naming OWASP / ATLAS / NIST hooks.**
   The plan is the data-side governance artefact; make its risk
   section plug into the standards the organisation already runs
-  against [3][4][5].
+  against [3], [4], [5].
 
 ---
 

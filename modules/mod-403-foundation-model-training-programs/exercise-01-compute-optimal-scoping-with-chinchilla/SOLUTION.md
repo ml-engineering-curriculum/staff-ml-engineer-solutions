@@ -277,7 +277,7 @@ Reviewer heuristics:
   compute-optimal minimises training loss *for a fixed training
   compute budget*. If your real optimisation target is total cost of
   ownership (training + a year of inference), compute-optimal is
-  usually not best — you over-train a smaller N [1][2].
+  usually not best — you over-train a smaller N [1], [2].
 - **Picking N first because "the deployment stack wants 7B".** Legal
   move, but the memo has to say so. Treat N as fixed by deployment
   and let D float; do not pretend both were free.
