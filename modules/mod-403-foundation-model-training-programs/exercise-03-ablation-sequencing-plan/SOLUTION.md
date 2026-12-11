@@ -123,19 +123,22 @@ Every ablation sequencing plan has these five sections, in order:
 | Full | 7 B | 7.1e11 | 3e22 | weeks |
 
 **Scaling-law validation.** At tiers A and B, fit loss vs. compute
-for the finalist recipe across N ∈ {100 M, 300 M, 500 M, 1 B}
+for the finalist recipe across N ∈ {100 M, 300 M, 500 M}
 (keeping D/N ≈ 20 in the compute-optimal arm, and D/N ≈ 100 in the
-deployment-matched arm — matching exercise-01's D/N decision). Fit
-error should be within ε nats before authorising full-scale
-extrapolation. At tier C, verify the loss at 1 B / 20 B lies on the
-predicted band.
+deployment-matched arm — matching exercise-01's D/N decision). The
+tier-C point (1 B / 20 B) is **held out** of the fit *and* of
+finalist-recipe selection, so its residual at tier C is an
+out-of-sample test rather than an in-sample one. Fit error should be
+within ε nats on the in-sample grid before authorising the tier-C
+run. At tier C, verify the held-out loss at 1 B / 20 B lies within
+the predicted band before full-scale extrapolation is authorised.
 
 **Ablation sequence** (abridged; each row's `Depends on` consumes the
 prior row's decision).
 
 | # | Hypothesis | Treatment | Scale | Metric | Decision rule | Depends on |
 |---|---|---|---|---|---|---|
-| 1 | Tokenizer with vocab V and high-coverage merges beats baseline on rare-token perplexity without hurting common-token loss | Vocab ∈ {baseline, V_mid, V_high} | A | Loss on held-out *and* rare-token PPL on a probe set | Pick vocab that minimises loss and keeps rare-token PPL within τ of best | — |
+| 1 | Tokenizer with vocab V and high-coverage merges beats baseline on rare-text modelling quality without hurting common-text modelling quality | Vocab ∈ {baseline, V_mid, V_high} | A | **Bits-per-byte** on held-out text *and* bits-per-byte on a rare-token probe corpus — both tokenizer-invariant, so candidates with different vocabularies are directly comparable (per-token loss and perplexity are not) | Pick vocab that minimises overall bits-per-byte and keeps probe-corpus bits-per-byte within τ of best | — |
 | 2 | Width-over-depth at 7B is competitive with depth-over-width under our schedule | Depth × width grid at fixed N | A | Final loss; eval-probe score | Pick the point with best loss under budget | 1 |
 | 3 | GQA beats MQA at 7B on our sequence-length distribution | Attention variant ∈ {MHA, MQA, GQA with group g} | A→B | Loss + inference-latency simulator | Pick variant that minimises loss and respects the deployment latency ceiling | 2 |
 | 4 | RoPE with chosen base beats learned pos. embedding on our context length | Pos. enc. ∈ {RoPE (base b1, b2), ALiBi, learned} | A | Loss, and loss as context grows past training length | Pick variant with the lowest loss at the training context and non-degrading extrapolation | 1 |
@@ -155,8 +158,8 @@ primary metric (basket, not single).
 
 | Gate | Trigger | Who signs |
 |---|---|---|
-| Tier-B green-light | Ablations 1–7 decided; all decision rules satisfied | staff ML + training lead |
-| Tier-C green-light | Ablations 8, 9 decided; scaling-law fit within ε at tiers A and B | staff ML + training lead + compute owner |
+| Tier-B green-light | **Tier-A phases** of ablations 1–7 decided — ablations 1, 2, 4, 5, 6 fully decided at tier A, and ablations 3 and 7 down-selected at tier A to a shortlist (≤ 2 arms) for tier-B confirmation; all tier-A decision rules satisfied | staff ML + training lead |
+| Tier-C green-light | Tier-B phases of ablations 3, 7, 8, 9 decided; scaling-law fit within ε at tiers A and B on the in-sample grid (tier-C point still held out) | staff ML + training lead + compute owner |
 | Full-run green-light | Tier-C confirms recipe lies on predicted band; eval basket at 1 B is at or above the extrapolated prediction; kill criteria from exercise-01 are wired up | staff ML + training lead + sponsor |
 | Abort to redesign | Tier-B shows a decision rule cannot be satisfied within tier budget | staff ML calls it; reports to sponsor |
 
