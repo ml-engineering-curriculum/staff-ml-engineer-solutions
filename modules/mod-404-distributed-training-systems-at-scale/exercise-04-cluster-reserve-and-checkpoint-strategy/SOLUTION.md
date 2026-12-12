@@ -148,8 +148,11 @@ wall-clock 21 days. Failure budget: ~4 hours wasted / week
 
 **Checkpoint strategy.**
 
-Let model-state per rank ≈ 13 GB (from exercise-01). Across 512
-ranks this is ~6.7 TB of sharded checkpoint per write.
+For the selected FSDP (DP = 64) × TP = 8 recipe from exercise-01,
+model-state per rank ≈ `70e9 · 12 / (64 · 8) ≈ 1.64 GB`. Across all
+512 ranks this is ~840 GB of sharded checkpoint per write (one copy
+of the full bf16 weights + bf16 grads + fp32 Adam m / v, distributed
+across the reservation).
 
 - **Cadence.** 20 minutes between checkpoints. Expected lost work
   per hard-device failure ≈ cadence / 2 = 10 minutes. Expected
@@ -161,9 +164,9 @@ ranks this is ~6.7 TB of sharded checkpoint per write.
   async flush [1], [2]. Compute does not block on storage.
 - **Hot tier.** Pod-local NVMe striped across the primary
   reservation's nodes. Write throughput scales with node count;
-  a 6.7 TB checkpoint at, e.g., 20 GB/s aggregate completes in a
-  few minutes; the amortised blocking-fraction with async flush
-  is near zero.
+  an ~840 GB checkpoint at, e.g., 20 GB/s aggregate completes in
+  well under a minute; the amortised blocking-fraction with async
+  flush is near zero.
 - **Cold tier.** Object store, versioned, immutable. Async pipeline
   copies every N-th hot checkpoint to cold.
 - **Retention.** Hot: last 3 full checkpoints. Cold: a milestone

@@ -260,14 +260,28 @@ bytes_per_param  = 2 (bf16) + 2 (bf16 grad) + 4 (fp32 m) + 4 (fp32 v) = 12
 model_state_per_rank_GB
   = N · 12 / (TP · PP · (FSDP ? DP : 1)) / 1e9
 
-# Per-rank activation memory (very rough; activation checkpointing ≈ /L reduction)
-# Full activations:  ~ s · d · L · micro_batch · bytes_per_act / (TP · CP)
-# With checkpointing: same but divided by ~L (only boundary activations stored)
+# Per-rank activation memory (very rough; checkpointing reduces the
+# constant factor, not the L-scaling, because one boundary input is
+# retained per checkpointed block)
+# Full activations (no checkpointing):
+#   ~ k_full · s · d · L · micro_batch · bytes_per_act / (TP · CP)
+#   where k_full ≈ 10–20 captures the intermediate tensors per block
+# With block-level activation checkpointing (one block per segment):
+#   ~ s · d · L · micro_batch · bytes_per_act / (TP · CP)
+#   constant factor drops by ~k_full×, but memory still scales with L
 
 # Communication per step (per rank, order of magnitude)
-TP_bytes_per_block   = ~ 2 · micro_batch · s · d · bytes  (all-reduce)
-FSDP_bytes_per_step  = ~ 2 · (model_state_per_rank_GB · 1e9) per all-gather + reduce-scatter
-PP_bytes_per_step    = ~ 2 · s · d · bytes per boundary (send/recv)
+# FSDP's all-gather reconstructs the TP/PP-local *unsharded parameters*
+# across the DP group; only bf16 weights and gradients are communicated,
+# not the fp32 Adam moments (those stay sharded). Per-rank FSDP volume
+# is therefore ≈ the unsharded-params size at (TP, PP) — it does NOT
+# shrink as 1 / DP.
+TP_bytes_per_block         = ~ 2 · micro_batch · s · d · bytes  (all-reduce)
+FSDP_params_per_TP_PP_rank = N · 2 (bf16 weights) / (TP · PP)
+FSDP_bytes_per_step        = ~ 2 · FSDP_params_per_TP_PP_rank
+                                 (all-gather weights + reduce-scatter grads;
+                                  fp32 m / v are not gathered)
+PP_bytes_per_step          = ~ 2 · s · d · bytes per boundary (send/recv)
 ```
 
 If the sum of per-step communication bytes on any fabric exceeds

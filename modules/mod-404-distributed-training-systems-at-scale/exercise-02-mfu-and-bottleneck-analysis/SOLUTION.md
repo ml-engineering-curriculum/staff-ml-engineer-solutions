@@ -148,26 +148,28 @@ only, FSDP (DP = 64) + TP = 8 within node, bf16 weights, fp32 Adam,
 activation checkpointing on all blocks, micro-batch = 2,
 grad-accum = 4, sequence 8k. 512 H100-class devices.
 
-**Step time.** Median 2.8 s/step over a 200-step warm window;
-p95 3.1 s/step.
+**Step time.** Median 8.8 s/step over a 200-step warm window;
+p95 9.5 s/step.
 
 **Model FLOPs per step.** Tokens per step: `2 · 4 · 64 · 8192 ≈
 4.2e6`. `F_model_step ≈ 6 · 7e10 · 4.2e6 ≈ 1.76e18` FLOPs.
 
-**Peak throughput.** Vendor bf16 dense-tensor-core peak: assume
-`P_device ≈ 9.9e14` FLOPs/s per device (illustrative). Cluster
-peak: `512 · 9.9e14 ≈ 5.07e17` FLOPs/s. Theoretical FLOPs per
-2.8 s step: `5.07e17 · 2.8 ≈ 1.42e18` — but that is less than the
-computed `F_model_step`, which signals the vendor peak assumed
-here is too low for this illustrative setup. **Treat this as a
-sanity check**: if `F_model_step > P_cluster · step_time`, the
-peak number, the FLOPs-per-step formula, or the step time is
-wrong. Fix the arithmetic before reporting MFU.
+**Peak throughput.** Vendor H100-class bf16 dense-tensor-core peak:
+`P_device ≈ 9.9e14` FLOPs/s per device (illustrative). Cluster peak:
+`512 · 9.9e14 ≈ 5.07e17` FLOPs/s. Theoretical FLOPs available in an
+8.8 s step: `5.07e17 · 8.8 ≈ 4.46e18`.
 
-For the *framework* of the memo, assume we correct the device peak
-and arrive at a representative MFU in the 0.35–0.50 range — a
-typical operating band for well-tuned large-model recipes on
-modern interconnect [1], [3].
+**Sanity check.** `F_model_step ≈ 1.76e18 < 4.46e18 = P_cluster · step_time`,
+so the arithmetic is internally consistent. If this check fails — as
+it would if we reported a 2.8 s step at this FLOPs-per-step budget
+and this peak — then the peak number, the FLOPs-per-step formula, or
+the step time is wrong; fix the arithmetic before reporting MFU.
+
+**MFU.** `MFU = F_model_step / (P_cluster · step_time) =
+1.76e18 / 4.46e18 ≈ 0.39`. With block-level activation checkpointing,
+`HFU ≈ 1.33 · MFU ≈ 0.52`. This sits inside the 0.35–0.50 operating
+band typical for well-tuned large-model recipes on modern
+interconnect [1], [3].
 
 **Timeline evidence.** The profile shows:
 
@@ -189,9 +191,9 @@ what the compute line of the roofline permits; a fix is available.
 **Decision (the one-paragraph output).**
 
 > Current operating point: 70B FSDP + TP = 8 on 512 GPUs, bf16,
-> micro-batch = 2, grad-accum = 4, sequence 8k. Measured MFU ≈ x
-> (median over 200 warm steps), HFU ≈ 1.33 · x (block
-> checkpointing), step time 2.8 s median / 3.1 s p95. Dominant
+> micro-batch = 2, grad-accum = 4, sequence 8k. Measured MFU ≈ 0.39
+> (median over 200 warm steps), HFU ≈ 0.52 (block
+> checkpointing, HFU / MFU ≈ 1.33), step time 8.8 s median / 9.5 s p95. Dominant
 > bottleneck: inter-node FSDP all-gather overlapping ~40 % with
 > compute (category 4). Planned mitigations, in cost order:
 > (a) enable PyTorch FSDP's `forward_prefetch` / `backward_prefetch`
