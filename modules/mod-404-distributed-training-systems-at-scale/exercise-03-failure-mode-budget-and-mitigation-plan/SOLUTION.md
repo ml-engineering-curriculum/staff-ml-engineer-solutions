@@ -307,9 +307,9 @@ Reviewer heuristics:
 - **MTBF from vendor sheets instead of cluster history.** Vendor
   numbers are measured under different conditions; the cluster's
   own six-month history is better. If no history exists, say so.
-- **MTTR of zero.** MTTR includes detect + stop + swap + re-init
-  + resume. The resume-from-checkpoint cost alone is non-trivial
-  (exercise-04). Measure it.
+- **MTTR of zero.** MTTR includes detect, stop, swap, re-init,
+  and resume. The resume-from-checkpoint cost alone is
+  non-trivial (exercise-04). Measure it.
 - **Ignoring SDC.** SDC does not page the on-call responder; it
   shows up as a worse final model. The memo has to have a
   cross-replica detection plan or the whole run can be silently
