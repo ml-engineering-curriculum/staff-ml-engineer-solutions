@@ -2,24 +2,24 @@
 
 ML Engineering Curriculum · Level 40 · [learning](https://github.com/ml-engineering-curriculum/staff-ml-engineer-learning) · [solutions](https://github.com/ml-engineering-curriculum/staff-ml-engineer-solutions)
 
-_Generated 2026-12-06 by `aicg org completeness`._
+_Generated 2026-12-13 by `aicg org completeness`._
 
-**Overall: 50%**
+**Overall: 76%**
 
 | | Progress | Count |
 |---|---|---|
 | Learning | `██████████` 100% | 10/10 modules complete |
-| Solutions | `░░░░░░░░░░` 0% | 0/43 exercises solved |
+| Solutions | `█████░░░░░` 51% | 22/43 exercises solved |
 
 ## Modules
 
 | Module | Status | Words | Chapters | Exercises | Quiz | Solutions |
 |---|---|---|---|---|---|---|
-| `mod-401-staff-ml-role-scope` | ✅ Complete | 20,068 | 6 | 4 | — | 0/4 |
-| `mod-402-multi-team-ml-architecture` | ✅ Complete | 22,274 | 6 | 4 | — | 0/4 |
-| `mod-403-foundation-model-training-programs` | ✅ Complete | 29,844 | 8 | 5 | — | 0/5 |
-| `mod-404-distributed-training-systems-at-scale` | ✅ Complete | 30,506 | 7 | 5 | — | 0/5 |
-| `mod-405-ml-platform-strategy` | ✅ Complete | 24,229 | 5 | 4 | — | 0/4 |
+| `mod-401-staff-ml-role-scope` | ✅ Complete | 20,068 | 6 | 4 | — | 4/4 |
+| `mod-402-multi-team-ml-architecture` | ✅ Complete | 22,274 | 6 | 4 | — | 4/4 |
+| `mod-403-foundation-model-training-programs` | ✅ Complete | 29,844 | 8 | 5 | — | 5/5 |
+| `mod-404-distributed-training-systems-at-scale` | ✅ Complete | 30,506 | 7 | 5 | — | 5/5 |
+| `mod-405-ml-platform-strategy` | ✅ Complete | 24,229 | 5 | 4 | — | 4/4 |
 | `mod-406-cross-team-eval-and-experimentation` | ✅ Complete | 22,595 | 6 | 4 | — | 0/4 |
 | `mod-407-capacity-cost-and-tco` | ✅ Complete | 26,721 | 6 | 4 | — | 0/4 |
 | `mod-408-portfolio-reliability-and-incident-command` | ✅ Complete | 23,909 | 6 | 4 | — | 0/4 |
