@@ -241,13 +241,20 @@ shown first, once with B shown first. Report:
 
 **5b. Same-family / self-preference audit.** Score a frozen set
 of ≥ 200 comparisons where one output is from the judge's own
-model family and one is not. Report:
+model family and one is not, with *human-rated* preference
+collected on the same pairs so genuine answer-quality differences
+between the two families are controlled for. Report:
 
-- `same_family_win_rate` = win rate for same-family outputs,
-  excluding ties.
-- Expected neutral: 0.50 ± a narrow band.
-- `L1` threshold: `|same_family_win_rate - 0.50| ≤ 0.08`.
-- `L2` threshold: `|same_family_win_rate - 0.50| ≤ 0.04`.
+- `same_family_bias` = the judge's same-family win rate minus
+  the human same-family win rate on the same pairs (ties
+  excluded symmetrically). Nets out real quality gaps between
+  the families on this calibration set, so an unbiased judge is
+  not penalised when the same-family model is genuinely better
+  and a biased judge is not masked when the same-family model is
+  genuinely worse.
+- Expected neutral: 0.00 ± a narrow band.
+- `L1` threshold: `|same_family_bias| ≤ 0.08`.
+- `L2` threshold: `|same_family_bias| ≤ 0.04`.
 - Controls when the threshold fails: disallow this judge for
   comparisons involving its own family; switch to a different
   judge family.

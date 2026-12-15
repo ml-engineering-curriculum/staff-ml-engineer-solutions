@@ -519,20 +519,29 @@ hallucination-guardrail revision.**
   A3a.
 - Tier: `T3`. Full-board with legal, responsible-AI, product,
   SRE; 2-week SLA; adversarial pre-launch review.
-- Pre-launch checklist: intake complete, OEC = task-completion
-  rate on scripted scenarios, guardrails = hallucination rate
-  on the factuality holdout (ceiling pre-registered),
-  policy-violation rate, PII-leakage canary count. Offline
-  eval: exercise-01 Model C `L1` with exercise-02 judge card
-  v1.0.0; adversarial pre-launch: red team ran 50 injection
-  prompts, injection-resistance 0.94 (above §2.8 threshold).
+- Pre-launch checklist: intake complete, online OEC =
+  task-completion rate measured on the 5 % treatment vs 95 %
+  control arms of randomised live support traffic (pre-
+  registered duration floor, SRM check), guardrails =
+  live-traffic hallucination rate flagged by the runtime
+  grounding-check, policy-violation rate, and PII-leakage canary
+  count — all computed as treatment-vs-control contrasts on the
+  randomised arms with pre-registered ceilings. Readiness gates
+  (not the online OEC/guardrails themselves): offline eval
+  exercise-01 Model C `L1` with exercise-02 judge card v1.0.0,
+  non-regression on the fixed factuality holdout, and an
+  adversarial pre-launch red team (50 injection prompts;
+  injection-resistance 0.94, above §2.8 threshold).
 - Disposition: `cleared-to-run` at 5 % traffic with a 48-hour
   manual hold before ramp above 5 %, legal sign-off on the
   data-retention path for the scripted-scenario logs.
-- Post-launch: OEC +2.1 % task completion (CI 1.0–3.2);
-  hallucination rate on factuality holdout -3.4 % (CI -4.8 to
-  -2.0); policy-violation parity; PII-leakage 0 vs 0.
-  Decision: `promote`. Retrospective mandatory per §2.9 (`T3`
+- Post-launch: online OEC +2.1 % task completion on the 5 %
+  treatment vs control (CI 1.0–3.2, p=0.01); live-traffic
+  hallucination-flag rate -3.4 % treatment vs control (CI -4.8
+  to -2.0); policy-violation parity on-arm; PII-leakage 0 vs 0.
+  Offline deltas (readiness-check context only, not the
+  promotion basis): factuality-holdout hallucination -3.1 %,
+  scripted-scenario completion +1.8 %. Decision: `promote`. Retrospective mandatory per §2.9 (`T3`
   standing requirement): produced one action item (tighten the
   factuality holdout to cover the newly-named billing policy
   revision class).

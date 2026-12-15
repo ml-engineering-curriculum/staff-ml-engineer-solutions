@@ -181,8 +181,17 @@ fine-tune thereof, the dataset card must state the controls used
 to verify the eval set is not present in the model's pre-training
 corpus. Acceptable controls (one of):
 
-- **Canary strings.** The eval set contains canary strings
-  generated after the model's training cut-off.
+- **Canary strings.** The eval set is constructed around canary
+  strings generated after the model's training cut-off, with the
+  canaries load-bearing for the evaluated content (embedded in
+  prompts or expected answers that were authored together with
+  the canary, so a correct response is impossible without having
+  seen the fresh string). Augmenting a pre-existing benchmark
+  with newly generated canaries only certifies the strings
+  themselves and does *not* satisfy this control for the
+  inherited questions and answers; such a dataset must
+  additionally cite one of the other three controls below to
+  cover the prior content.
 - **Freshness constraint.** The eval set is constructed from data
   published after the model's training cut-off, with the cut-off
   date cited.
