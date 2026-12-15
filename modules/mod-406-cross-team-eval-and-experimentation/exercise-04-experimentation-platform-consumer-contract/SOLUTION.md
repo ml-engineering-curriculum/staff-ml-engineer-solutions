@@ -495,8 +495,8 @@ plausibly surface a regulatory-liability question.
   wish list.
 - **Section 5 is longer than mod-405-ex-02's Feast producer
   commitments** (5 categories vs 4) because the experimentation
-  platform is a *multi-surface* component (intake + randomisation
-  + metrics + stats + eval + judge + reporting) whereas Feast
+  platform is a *multi-surface* component (intake + randomisation +
+  metrics + stats + eval + judge + reporting) whereas Feast
   was a single-surface component. The category count reflects
   that complexity honestly rather than lumping it under a single
   "API stability window" row.

@@ -19,8 +19,8 @@ their comparability.
 
 The reference answer does three things:
 
-- Fixes a **standard skeleton** (ten sections + a conformance level
-  + an exceptions register) that maps onto the NIST AI RMF
+- Fixes a **standard skeleton** (ten sections + a conformance level +
+  an exceptions register) that maps onto the NIST AI RMF
   MEASURE function [3] and names its own scope and non-goals.
 - Walks a **worked instantiation** for a synthesised mid-scale SaaS
   ML org (same `MidscaleSaaS` scaffold the mod-405 solutions use)

@@ -333,8 +333,8 @@ Named discipline items the review board will not relax:
 The post-launch review is calendared at intake; the report is
 circulated 48 hours before the review meeting.
 
-**Report shape.** The post-launch report is a one-page JSON
-+ accompanying Markdown narrative. JSON header:
+**Report shape.** The post-launch report is a one-page JSON +
+accompanying Markdown narrative. JSON header:
 
 ```json
 {
@@ -729,8 +729,8 @@ Reviewer heuristics — reject on sight if:
   and never looks again. Fix: calendared at intake; required
   at `T1`+.
 - **Retrospective triggers absent.** Big misses become
-  folklore; action items never ship. Fix: §2.9's trigger list
-  + mod-408 handshake + 90-day action-item SLA.
+  folklore; action items never ship. Fix: §2.9's trigger list +
+  mod-408 handshake + 90-day action-item SLA.
 - **Appeal path with no SLA.** Experiment owners whose designs
   are blocked wait indefinitely. Fix: §2.10's dead-man's-switch
   auto-escalates stuck appeals.
