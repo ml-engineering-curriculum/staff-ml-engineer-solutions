@@ -8,3 +8,4 @@
 | 2026-12-11 | `fill-mod-404-distributed-training-systems-at-scale-solutions` | `mod-404-distributed-training-systems-at-scale` | Fill mod-404-distributed-training-systems-at-scale module exercise solutions |
 | 2026-12-12 | `fill-mod-405-ml-platform-strategy-solutions` | `mod-405-ml-platform-strategy` | Fill mod-405-ml-platform-strategy module exercise solutions |
 | 2026-12-15 | `fill-mod-406-cross-team-eval-and-experimentation-solutions` | `mod-406-cross-team-eval-and-experimentation` | Fill mod-406-cross-team-eval-and-experimentation module exercise solutions |
+| 2026-12-16 | `fill-mod-407-capacity-cost-and-tco-solutions` | `mod-407-capacity-cost-and-tco` | Fill mod-407-capacity-cost-and-tco module exercise solutions |
