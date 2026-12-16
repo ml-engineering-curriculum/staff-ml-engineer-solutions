@@ -353,8 +353,8 @@ ranker in EU).**
 - From exercise-01 Row 3 EU slice: `P10 ≈ 15,552`, `P50 ≈
   20,736`, `P90 ≈ 32,832` GPU-hours.
 - Interruption tolerance: `intolerant`.
-- Construction: floor on RC-1y (hyperscaler-A EU region); base
-  + burst OD. Supply NEGOTIATE filed to explore multi-region
+- Construction: floor on RC-1y (hyperscaler-A EU region); base +
+  burst OD. Supply NEGOTIATE filed to explore multi-region
   spill-to-us-east-1 for burst if an EU supply event occurs
   (data-residency constraints named separately).
 - Score: Fit 2, Burst 2, Supply 2 (EU-specific, with the
