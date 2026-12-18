@@ -159,7 +159,7 @@ SLOs are mechanically comparable at the family level.
 | 5 | **calibration** | predictions whose observed-vs-predicted confidence is within a named band | predictions in the scoring window | release-aligned | fraction of score bins where `empirical rate ∈ [predicted ± tolerance]` |
 | 6 | **drift** | SLI samples where feature / prediction / label distribution distance ≤ named threshold | SLI samples | daily | fraction of days where Jensen-Shannon distance of feature X ≤ 0.1 |
 | 7 | **safety** | outputs that pass a named safety check (policy, jailbreak-resistance, harmful-output filter) | outputs in the scoring window | continuous | fraction of assistant outputs that pass the policy evaluator |
-| 8 | **cost-per-successful-request** | successful requests served | cost units consumed (GPU-seconds, CPU-seconds, or dollars via the mod-407 price surface) | 28-day rolling | GPU-seconds per successful ranking response |
+| 8 | **cost-per-successful-request** | cost units consumed (GPU-seconds, CPU-seconds, or dollars via the mod-407 price surface) | successful requests served | 28-day rolling | GPU-seconds per successful ranking response |
 | 9 | **dependency-health** | ML-workload-perceived successful calls to a named dependency | all calls to that dependency | 28-day rolling | fraction of feature-store reads that return on time |
 
 **Rule.** Every SLI names its family, numerator, denominator,
@@ -496,14 +496,14 @@ batch-refresh / us-east-1` (family `freshness`).**
 **Instance 7 — `platform-eval / eval-harness v5 / batch /
 us-east-1` (family `cost-per-successful-request`).**
 
-- SLI numerator: successful eval reports produced.
-- SLI denominator: GPU-seconds consumed by the eval harness.
+- SLI numerator: GPU-seconds consumed by the eval harness.
+- SLI denominator: successful eval reports produced.
 - Measurement vehicle: server-side telemetry (resource-usage
   metrics) joined with eval-report publish events.
 - Window: 28-day rolling.
-- Target: ≤ 1.2 × last-quarter baseline. Consequence: Sev-3;
-  breach triggers a cost review in the mod-407 quarterly
-  capacity review.
+- Target: ≤ 1.2 × last-quarter baseline (GPU-seconds per
+  successful report). Consequence: Sev-3; breach triggers a cost
+  review in the mod-407 quarterly capacity review.
 
 ### 2.11 Conformance levels
 

@@ -471,11 +471,13 @@ determination rule, and §2.5's obligations.
 - D3 = `no integrity issue`.
 - D4 = `single-service`.
 - D5 = `minutes` (rollback script ready).
-- Hard pins: Sev-3 candidate (D2 = `quality regression`).
-- Weighted score: $2·3 + 2·2 + 1.5·1 + 1.5·4 + 1·4 = 21.5$ →
-  Sev-2 by weighted rule. **Sev-2** (rollback target
-  achievable, but the user-impact and recovery estimate
-  combine to put this above the Sev-3 threshold).
+- Hard pins: two Sev-3 hard pins fire — D1 = `localised` **and**
+  D4 = `single-service`, and separately D2 = `quality regression`
+  only (no harm suspected). §2.4 Step 1 fixes the severity at
+  Sev-3; the weighted vector rule is skipped (Step 2 applies only
+  when no hard pin fires).
+- **Sev-3.** Rollback-script path is ready; exercise-04
+  abbreviated postmortem.
 
 ### 2.9 Co-severities and non-operational labels
 

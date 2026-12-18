@@ -311,8 +311,8 @@ approved_at: 2026-11-28T12:00:00-07:00
 **Injection plan (controller script).**
 
 - `T + 00:00` — judge-rollup window updates: policy-violating
-  output fraction jumps from 0.05 % to 0.35 % (above exercise-
-  01 Instance 4's 0.1 % target); `safety` family fast-burn 1h
+  output fraction jumps from 0.05 % to 1.44 % (14.4× exercise-
+  01 Instance 4's 0.1 % budget); `safety` family fast-burn 1h
   @ 14.4× multiplier triggers paging on `support-triage` on-
   call.
 - `T + 00:03` — status-page incident is not created (drill
