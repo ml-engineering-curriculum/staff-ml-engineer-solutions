@@ -728,7 +728,7 @@ Reviewer heuristics — reject on sight if:
   "users were affected"; remediation is an unrooted "we should
   improve monitoring". Two postmortems from different teams
   are not mechanically comparable. Fix: §2.3 structured header
-  + §2.5 event table + §2.4 typed remediation items.
+  with §2.5 event table and §2.4 typed remediation items.
 - **Blame attribution.** "X was out of office", "Y ran the
   wrong script". Rotates the problem onto individuals and off
   the system. Fix: §2.6 blameless policy; reviewer check

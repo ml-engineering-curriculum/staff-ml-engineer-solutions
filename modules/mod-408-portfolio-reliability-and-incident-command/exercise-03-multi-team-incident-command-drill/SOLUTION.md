@@ -373,8 +373,9 @@ approved_at: 2026-11-28T12:00:00-07:00
 - `T + 01:30` — drill end. Debrief scheduled for the following
   business day.
 - `T + debrief + 3 bd` — postmortem artefact produced per
-  exercise-04 with timeline, severity history (`Sev-1 at `T +
-  00:06``, no change), impact, root cause, remediation items.
+  exercise-04 with timeline, severity history
+  (`Sev-1 at T + 00:06`, no change), impact, root cause,
+  remediation items.
   **Postmortem artefact** rubric = 3 if remediation items have
   owners and dates.
 
