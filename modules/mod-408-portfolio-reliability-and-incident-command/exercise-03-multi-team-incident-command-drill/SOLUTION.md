@@ -310,11 +310,17 @@ approved_at: 2026-11-28T12:00:00-07:00
 
 **Injection plan (controller script).**
 
-- `T + 00:00` — judge-rollup window updates: policy-violating
-  output fraction jumps from 0.05 % to 1.44 % (14.4× exercise-
-  01 Instance 4's 0.1 % budget); `safety` family fast-burn 1h
-  @ 14.4× multiplier triggers paging on `support-triage` on-
-  call.
+- `T − 01:00 → T + 00:00` — controller holds policy-violating
+  output fraction at a sustained 1.44 % (up from a 0.05 %
+  baseline; 14.4× exercise-01 Instance 4's 0.1 % budget) for the
+  hour preceding the drill start so the trailing 1h judge-rollup
+  is already at the fast-burn threshold when the drill clock
+  starts; the injection continues through `T + 00:45` unless
+  mitigated.
+- `T + 00:00` — the next rollup evaluation reads 14.4× burn on
+  the `safety` family's 1h window; fast-burn paging fires on
+  `support-triage` on-call (per exercise-04 §4, the rollup is
+  the only vehicle under drill conditions).
 - `T + 00:03` — status-page incident is not created (drill
   controller suppresses automatic status-page creation; the IC
   must create it manually).
