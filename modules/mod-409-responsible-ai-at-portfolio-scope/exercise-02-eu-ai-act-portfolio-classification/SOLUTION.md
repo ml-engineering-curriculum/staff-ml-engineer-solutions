@@ -114,9 +114,9 @@ This solution is bound to the paired exercises in this module:
   tasks.
 - **GPAI with systemic risk.** A GPAI model whose cumulative
   compute used for training exceeds the threshold set in
-  Article 51 [1] (currently 10^25 floating-point operations
-  per the Act text, subject to Commission revision by
-  delegated act). <!-- needs-research: confirm the exact FLOPs threshold value in the final adopted Act text if it has been updated via delegated act -->
+  Article 51 [1] (10^25 floating-point operations per the
+  adopted Act text at Art. 51(2); no Art. 51(3) delegated
+  act has revised the threshold as of December 2026).
 - **Territorial scope.** The ledger applies when the AI system
   is placed on the EU market, put into service in the EU, or
   its output is used in the EU, per Article 2 [1]. Workloads
@@ -298,7 +298,7 @@ prose promise.
 | Art. 53(1)(a) | technical documentation for the GPAI model | model card at `L1` + GPAI technical dossier |
 | Art. 53(1)(b) | information for downstream providers | provider-facing documentation; training-data-type disclosure |
 | Art. 53(1)(c) | policy to comply with Union copyright law | copyright-compliance policy; filtering evidence in corpus datasheets |
-| Art. 53(1)(d) | public summary of training data | public training-data summary following Commission template <!-- needs-research: confirm template format published by the AI Office --> |
+| Art. 53(1)(d) | public summary of training data | public training-data summary following the AI Office template (Explanatory Notice and Template for the Public Summary of Training Content for GPAI models, Commission C(2025) 5235 final, adopted 24 July 2025) |
 | Art. 55 (systemic risk only) | adversarial model evaluation; serious-incident reporting | red-team report; systemic-risk assessment; SIR path |
 
 **Minimal-risk.** No Act-specific obligations beyond general
@@ -569,8 +569,9 @@ v0.5`.**
   research, no users yet.
 - Step 2 (GPAI check): training-compute order-of-magnitude is
   currently ≈ 10^23 FLOPs (illustrative). Below the Art. 51
-  systemic-risk threshold (currently 10^25 FLOPs under the
-  Act text, subject to Commission delegated acts) <!-- needs-research: confirm Art. 51 compute threshold has not been revised -->.
+  systemic-risk threshold (10^25 FLOPs per Art. 51(2); no
+  Art. 51(3) delegated act has revised it as of December
+  2026).
   The model is GPAI if it displays significant generality
   under Art. 3(63) [1]; researcher-designed general-purpose
   text model → likely GPAI.

@@ -245,7 +245,7 @@ approval.
 | Article 53(1)(a) technical documentation [4] | this charter §2.5; Card K.1 | present |
 | Article 53(1)(b) downstream-provider information [4] | GPAI documentation owner | present |
 | Article 53(1)(c) copyright-compliance policy [4] | legal / compliance | signed |
-| Article 53(1)(d) public training-data summary [4] | GPAI documentation owner | drafted to Commission template <!-- needs-research: confirm final AI Office template --> |
+| Article 53(1)(d) public training-data summary [4] | GPAI documentation owner | drafted to the AI Office template (Commission C(2025) 5235 final, 24 July 2025) |
 | (if Art. 51 systemic risk) Article 55 adversarial evaluation [4] | red-team lead | completed in last 90 days |
 
 **Rule.** "Required at `L1`" means the artefact exists, has
