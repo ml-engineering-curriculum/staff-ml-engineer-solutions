@@ -558,8 +558,8 @@ meeting proceeds.
 ## Implementation
 
 The deliverable is **the charter document + the committee
-rosters + the required-artefact tables + the decision procedure
-+ the attestation cadence + the worked dry-run**. Step-by-step
+rosters + the required-artefact tables + the decision procedure +
+the attestation cadence + the worked dry-run**. Step-by-step
 execution for a learner:
 
 1. Pin §2.1 vocabulary and §2.2 scope / non-goals at the top of

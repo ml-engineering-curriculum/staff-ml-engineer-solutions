@@ -573,9 +573,9 @@ training programs touching user data).
 - Inherent grade: likelihood `possible`, impact `severe` →
   score 15 → band R1.
 - Mitigations:
-  - M1 `verified`: ingestion-stage PII scanner (named regex
-    + classifier, versioned) runs on every corpus-refresh
-    batch; a non-zero PII hit rate blocks the batch.
+  - M1 `verified`: ingestion-stage PII scanner (named regex +
+    classifier, versioned) runs on every corpus-refresh batch;
+    a non-zero PII hit rate blocks the batch.
   - M2 `verified`: datasheet-for-datasets (exercise-03) is
     required before any corpus enters a training program;
     datasheet documents consent scope.
