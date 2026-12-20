@@ -305,6 +305,7 @@ channel` does not.
 | `dependency_surface.slos` | list\<slo_id> | mod-408 SLO families bound to the relationship |
 | `dependency_surface.workstreams` | list\<workstream_id> | mod-410 ex-01 workstreams sequencing on it |
 | `dependency_surface.governance_artefacts` | list\<ulid> | model cards, datasheets, risk-register entries |
+| `user_facing_inference` | bool | `true` iff at least one workload in `dependency_surface.workloads` serves a user-facing inference path AND the provider's output (model prediction, labelled data consumed at serve-time, judge verdict on live traffic) flows into that path. `false` for training-data-only, offline-eval-only, internal-analytics-only, or infrastructure-substrate relationships. Derived at row-authoring time from the workloads list and the provider's integration mode; required field at `L1`. Drives the 90-day drill cadence (§2.5) and the vendor security-review requirement (rule below). |
 | `substrate_decision_id` | ulid \| null | mod-405 ex-01 build-vs-adopt decision, if applicable |
 | `partnership_contract_id` | ulid \| null | mod-401 ex-03 inter-team contract, if applicable |
 | `security_review_id` | ulid \| null | security partner's review, if applicable |
@@ -573,6 +574,7 @@ dependency_surface:
   slos: [slo-assistant-user-facing-latency, slo-assistant-availability]
   workstreams: [ws-assistant-2027q1, ws-retrieval-index-2027q2]
   governance_artefacts: [mcard-assistant-v3, risk-register-r14]
+user_facing_inference: true                        # chat + embeddings on user-facing paths
 substrate_decision_id: adopt-managed-dec-05        # mod-405 ex-01
 security_review_id: sec-rev-2026q4-fm-A
 legal_contract_ref: MSA-2026-112
@@ -611,6 +613,7 @@ dependency_surface:
   slos: []                              # no user-facing SLO
   workstreams: [ws-fraud-retrain-2027q1, ws-ranking-eval-2027q1]
   governance_artefacts: [dataset-sheet-fraud-v5]
+user_facing_inference: false            # labels feed offline retrains; no serve-time path
 substrate_decision_id: adopt-managed-dec-11
 security_review_id: sec-rev-2026q3-lbl-C
 legal_contract_ref: MSA-2025-063
@@ -650,6 +653,7 @@ dependency_surface:
   slos: [slo-cluster-availability, slo-cluster-admission-p95]
   workstreams: [ws-gateway-ha-2027q1]
   governance_artefacts: [risk-register-r09]
+user_facing_inference: false            # infra substrate; no direct inference output
 partnership_contract_id: mod-401-ex-03-pc-02     # mod-401 ex-03 binding
 security_review_id: null                         # internal; security covered by platform team
 legal_contract_ref: null
@@ -688,6 +692,7 @@ dependency_surface:
   slos: [slo-assistant-user-facing-quality]
   workstreams: [ws-judge-rollout-2027q1]
   governance_artefacts: [judge-policy-v2]
+user_facing_inference: NEGOTIATE       # pending: online-judge vs offline-sample mode
 substrate_decision_id: NEGOTIATE       # mod-405 ex-01 draft, not yet decided
 security_review_id: NEGOTIATE
 legal_contract_ref: null

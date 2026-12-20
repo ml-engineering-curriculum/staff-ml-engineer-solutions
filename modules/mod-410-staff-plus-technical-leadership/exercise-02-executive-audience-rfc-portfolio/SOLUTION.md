@@ -301,9 +301,9 @@ precedents:
   - { kind: postmortem, id: 01PMGW-2026Q3-02, note: "gateway vendor regional outage; concentration risk surfaced." }
   - { kind: rfc, id: 01JMGW-2026-02, note: "gateway v1 cutover decision." }
 governance_tag:
-  nist_ai_rmf_functions: [MAP, MANAGE]
-  owasp_ml_top_10: []
-  mitre_atlas: []
+  nist_ai_rmf_functions: [MAP, MEASURE, MANAGE]
+  owasp_ml_top_10: ["ML05: Model Output Integrity", "ML06: AI Supply Chain Attacks"]
+  mitre_atlas: ["AML.T0010: ML Supply Chain Compromise"]
   mod_409_gate_required: false
   mod_409_gate_binding_id: null
 option_count: 4
@@ -416,11 +416,23 @@ does not close the gap.
 mod-410 ex-01 portfolio-review gate.
 
 **§7 Governance and tags.** NIST AI RMF [3] functions
-covered: MAP (third-party vendor risk identified), MANAGE
-(ramp bounded, kill criterion stated). No OWASP ML [1] /
-MITRE ATLAS [2] tags required on this RFC — no safety-
-bearing output change. No mod-409 ex-04 gate required —
-not a new user-facing surface.
+covered: MAP (third-party vendor risk identified), MEASURE
+(safety-SLO burn-rate kill criterion against the mod-406
+ex-02 judge rollup), MANAGE (ramp bounded, kill criterion
+stated). The ramp changes the model-provider substrate for a
+fraction of user-facing ranking inference, so the RFC is
+safety-bearing on the output axis: OWASP ML [1] ML05 (Model
+Output Integrity, since a 10 % slice of user-facing
+inference now flows through a provider whose safety baseline
+is the §1 top risk) and ML06 (AI Supply Chain Attacks, since
+a second foundation-model vendor extends the portfolio's
+model-supply chain) apply, and MITRE ATLAS [2] AML.T0010 (ML
+Supply Chain Compromise) is the adversarial-exposure
+binding on the new provider pathway. No mod-409 ex-04 gate
+required — not a new user-facing surface, only a ramp of an
+existing one — but the mod-406 ex-02 judge rollup must
+achieve `L1` coverage on the second vendor before the ramp
+exceeds 1 %.
 
 ### 2.7 Worked instantiation B — `sequence` RFC (abbreviated)
 
