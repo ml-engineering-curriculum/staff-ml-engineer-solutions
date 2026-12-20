@@ -10,3 +10,4 @@
 | 2026-12-15 | `fill-mod-406-cross-team-eval-and-experimentation-solutions` | `mod-406-cross-team-eval-and-experimentation` | Fill mod-406-cross-team-eval-and-experimentation module exercise solutions |
 | 2026-12-16 | `fill-mod-407-capacity-cost-and-tco-solutions` | `mod-407-capacity-cost-and-tco` | Fill mod-407-capacity-cost-and-tco module exercise solutions |
 | 2026-12-17 | `fill-mod-408-portfolio-reliability-and-incident-command-solutions` | `mod-408-portfolio-reliability-and-incident-command` | Fill mod-408-portfolio-reliability-and-incident-command module exercise solutions |
+| 2026-12-20 | `fill-mod-410-staff-plus-technical-leadership-solutions` | `mod-410-staff-plus-technical-leadership` | Fill mod-410-staff-plus-technical-leadership module exercise solutions |
