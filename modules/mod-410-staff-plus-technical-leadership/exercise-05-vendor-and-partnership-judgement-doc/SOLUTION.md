@@ -35,10 +35,10 @@ why, and what happens when any one of them fails?"*
 
 The reference answer does three things:
 
-- Fixes a **judgement-doc shape** (header + scope + vocabulary
-  + relationship register + per-relationship rows + risk
-  posture + exit-plan register + governance block + cadence +
-  conformance level) that the Staff+ engineer owns and
+- Fixes a **judgement-doc shape** (header + scope + vocabulary +
+  relationship register + per-relationship rows + risk posture +
+  exit-plan register + governance block + cadence + conformance
+  level) that the Staff+ engineer owns and
   re-reads every two weeks, republishes every quarter, and
   presents at a portfolio-review gate.
 - Walks a **worked instantiation** on the `MidscaleSaaS`
@@ -998,7 +998,7 @@ of these checks.
 - *"Which row is at the highest supply-chain-integrity risk
   and what's the next drill date?"* (Tests §2.5 risk-axis
   literacy: the owner should name the row, name the OWASP
-  ML06 / ATLAS AML.T0010 binding [1][2], and name the drill
+  ML06 [1] / ATLAS AML.T0010 [2] binding, and name the drill
   date without looking it up outside the doc.)
 - *"We're launching a new user-facing-inference workload
   next quarter. What does this doc require?"* (Tests §2.11
