@@ -342,6 +342,31 @@ channel` does not.
 - If `kind == vendor` and `user_facing_inference == true`:
   `security_review_id` populated.
 
+**Rule — derivation of `user_facing_inference`.** The field is
+computed deterministically from two schema fields already on
+the row, so two reviewers reading the same row produce the
+same value.
+
+- `true` iff **both** hold: (i) `dependency_surface.workloads`
+  contains at least one workload that binds a user-facing SLO
+  family in the mod-408 ex-01 catalogue (i.e. the workload has
+  at least one `slo_id` under `dependency_surface.slos` whose
+  catalogue tag is `user-facing`); **and** (ii) `provides`
+  names an output consumed on the serve-time path — a model
+  prediction returned through the inference gateway, labelled
+  data loaded into an online feature store, or a judge verdict
+  evaluated on live traffic.
+- `false` otherwise. Specifically, `false` whenever the
+  provider's output is consumed only offline (training-data-
+  only, offline-eval-only, internal-analytics-only) or whenever
+  the provider is an infrastructure substrate (compute,
+  storage, network, CI/CD) that carries no model output — even
+  if the workloads it supports are themselves user-facing.
+- `NEGOTIATE` iff the serve-time-versus-offline integration
+  mode is itself the open negotiation point for the row (e.g.
+  an eval-judge whose online-vs-offline deployment is pending);
+  such rows block the doc from `L2` per §2.11.
+
 **Rule.** A row at `NEGOTIATE` on publication date blocks the
 whole doc from reaching `L2` — the author ships the doc at
 `L1` and lists NEGOTIATE rows as explicit draft surface.
