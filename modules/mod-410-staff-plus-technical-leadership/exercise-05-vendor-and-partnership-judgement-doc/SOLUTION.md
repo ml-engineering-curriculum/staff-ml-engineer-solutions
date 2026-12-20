@@ -305,7 +305,8 @@ channel` does not.
 | `dependency_surface.slos` | list\<slo_id> | mod-408 SLO families bound to the relationship |
 | `dependency_surface.workstreams` | list\<workstream_id> | mod-410 ex-01 workstreams sequencing on it |
 | `dependency_surface.governance_artefacts` | list\<ulid> | model cards, datasheets, risk-register entries |
-| `user_facing_inference` | bool | `true` iff at least one workload in `dependency_surface.workloads` serves a user-facing inference path AND the provider's output (model prediction, labelled data consumed at serve-time, judge verdict on live traffic) flows into that path. `false` for training-data-only, offline-eval-only, internal-analytics-only, or infrastructure-substrate relationships. Derived at row-authoring time from the workloads list and the provider's integration mode; required field at `L1`. Drives the 90-day drill cadence (§2.5) and the vendor security-review requirement (rule below). |
+| `integration_mode` | `serve-time` \| `offline` \| `infrastructure-substrate` \| `NEGOTIATE` | how the provider's output enters the portfolio. `serve-time` iff the output flows through an online user-request path (inference-gateway response, online feature-store read, judge verdict on live traffic). `offline` iff the output is consumed only off the request path (training-data-only, offline-eval-only, internal-analytics-only). `infrastructure-substrate` iff the provider carries no model output at all (compute, storage, network, CI/CD). `NEGOTIATE` iff the mode is itself the open question. Enum, not prose; drives the `user_facing_inference` derivation below. |
+| `user_facing_inference` | bool | mechanically derived from `dependency_surface.slos` + `integration_mode` per the rule below; stored on the row so §2.10's CI checks (`l2:high-risk-cadence-90d`, `rows:security-review-present`) and the §2.3 header's `vendors_user_facing_inference` count read a single field rather than re-derive. `true` iff a user-facing SLO is bound AND `integration_mode == serve-time`. Required field at `L1`; drives the 90-day drill cadence (§2.5) and the vendor security-review requirement (rule below). |
 | `substrate_decision_id` | ulid \| null | mod-405 ex-01 build-vs-adopt decision, if applicable |
 | `partnership_contract_id` | ulid \| null | mod-401 ex-03 inter-team contract, if applicable |
 | `security_review_id` | ulid \| null | security partner's review, if applicable |
@@ -343,27 +344,27 @@ channel` does not.
   `security_review_id` populated.
 
 **Rule — derivation of `user_facing_inference`.** The field is
-computed deterministically from two schema fields already on
-the row, so two reviewers reading the same row produce the
-same value.
+computed mechanically from two structured fields already on
+the row (`dependency_surface.slos` + `integration_mode`), so
+two reviewers reading the same row produce the same value and
+a CI script can recompute it without parsing prose.
 
-- `true` iff **both** hold: (i) `dependency_surface.workloads`
-  contains at least one workload that binds a user-facing SLO
-  family in the mod-408 ex-01 catalogue (i.e. the workload has
-  at least one `slo_id` under `dependency_surface.slos` whose
-  catalogue tag is `user-facing`); **and** (ii) `provides`
-  names an output consumed on the serve-time path — a model
-  prediction returned through the inference gateway, labelled
-  data loaded into an online feature store, or a judge verdict
-  evaluated on live traffic.
-- `false` otherwise. Specifically, `false` whenever the
-  provider's output is consumed only offline (training-data-
-  only, offline-eval-only, internal-analytics-only) or whenever
-  the provider is an infrastructure substrate (compute,
-  storage, network, CI/CD) that carries no model output — even
-  if the workloads it supports are themselves user-facing.
-- `NEGOTIATE` iff the serve-time-versus-offline integration
-  mode is itself the open negotiation point for the row (e.g.
+- `true` iff **both** hold: (i) at least one `slo_id` under
+  `dependency_surface.slos` is tagged `user-facing` in the
+  mod-408 ex-01 SLO catalogue; **and** (ii) `integration_mode
+  == serve-time`.
+- `false` iff `integration_mode ∈ {offline, infrastructure-
+  substrate}`, regardless of whether the supported workloads
+  are themselves user-facing. An offline labelling vendor
+  feeding an online fraud model is still `false`; an internal
+  Kubernetes substrate underneath user-facing workloads is
+  still `false`.
+- `false` also iff no SLO under `dependency_surface.slos` is
+  tagged `user-facing`, even when `integration_mode == serve-
+  time` (the provider contributes to no user-facing SLO
+  budget, so the field is not load-bearing for §2.10's checks).
+- `NEGOTIATE` iff `integration_mode == NEGOTIATE` (the serve-
+  time-versus-offline mode is itself the open question, e.g.
   an eval-judge whose online-vs-offline deployment is pending);
   such rows block the doc from `L2` per §2.11.
 
@@ -599,7 +600,8 @@ dependency_surface:
   slos: [slo-assistant-user-facing-latency, slo-assistant-availability]
   workstreams: [ws-assistant-2027q1, ws-retrieval-index-2027q2]
   governance_artefacts: [mcard-assistant-v3, risk-register-r14]
-user_facing_inference: true                        # chat + embeddings on user-facing paths
+integration_mode: serve-time                       # inference-gateway response + online embeddings
+user_facing_inference: true                        # derived: user-facing SLO bound + serve-time
 substrate_decision_id: adopt-managed-dec-05        # mod-405 ex-01
 security_review_id: sec-rev-2026q4-fm-A
 legal_contract_ref: MSA-2026-112
@@ -638,7 +640,8 @@ dependency_surface:
   slos: []                              # no user-facing SLO
   workstreams: [ws-fraud-retrain-2027q1, ws-ranking-eval-2027q1]
   governance_artefacts: [dataset-sheet-fraud-v5]
-user_facing_inference: false            # labels feed offline retrains; no serve-time path
+integration_mode: offline               # labels feed offline retrains; no serve-time path
+user_facing_inference: false            # derived: integration_mode == offline
 substrate_decision_id: adopt-managed-dec-11
 security_review_id: sec-rev-2026q3-lbl-C
 legal_contract_ref: MSA-2025-063
@@ -678,7 +681,8 @@ dependency_surface:
   slos: [slo-cluster-availability, slo-cluster-admission-p95]
   workstreams: [ws-gateway-ha-2027q1]
   governance_artefacts: [risk-register-r09]
-user_facing_inference: false            # infra substrate; no direct inference output
+integration_mode: infrastructure-substrate   # Kubernetes substrate; carries no model output
+user_facing_inference: false            # derived: integration_mode == infrastructure-substrate
 partnership_contract_id: mod-401-ex-03-pc-02     # mod-401 ex-03 binding
 security_review_id: null                         # internal; security covered by platform team
 legal_contract_ref: null
@@ -717,7 +721,8 @@ dependency_surface:
   slos: [slo-assistant-user-facing-quality]
   workstreams: [ws-judge-rollout-2027q1]
   governance_artefacts: [judge-policy-v2]
-user_facing_inference: NEGOTIATE       # pending: online-judge vs offline-sample mode
+integration_mode: NEGOTIATE            # online-judge vs offline-sample mode pending
+user_facing_inference: NEGOTIATE       # derived: integration_mode == NEGOTIATE
 substrate_decision_id: NEGOTIATE       # mod-405 ex-01 draft, not yet decided
 security_review_id: NEGOTIATE
 legal_contract_ref: null
